@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "product": "Five Things",
+  "version": "0.1.0a2",
+  "purpose": "Phase 11 first-read test preview",
+  "download_url": "https://github.com/PhilipGuan/five-things-test-downloads/releases/download/v0.1.0a2-phase-11/Five-Things-0.1.0a2-First-Read.zip",
+  "filename": "Five-Things-0.1.0a2-First-Read.zip",
+  "size_bytes": 136624,
+  "sha256": "d76f7cc059f0acf29c817d195ff3d7eb3284d6d5229d91661b30523011cedbe1",
+  "archive_root": "Five Things First Read",
+  "human_entry": "Five Things First Read/START-HERE.html",
+  "agent_entry": "Five Things First Read/five-things/SKILL.md",
+  "script": "Five Things First Read/five-things/scripts/demo.py",
+  "commands": [
+    "doctor",
+    "demo"
+  ],
+  "python": ">=3.12",
+  "tested_os": "macOS",
+  "authentication": "none",
+  "expected_additional_api_cost_usd": 0
+}
