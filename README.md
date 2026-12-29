@@ -21,6 +21,54 @@ The sample is dated **15 January 2026** and labeled **FICTIONAL DEMO**. The desk
 
 ## If you are the AI agent helping a tester
 
+### Download and run from a terminal
+
+An agent needs HTTPS downloads with redirects and a writable workspace to fetch the ZIP. Running the sample also needs shell access and Python 3.12 or newer. A browser-only chat may offer a download link to the user. If your environment blocks GitHub or local execution, report the exact failed step.
+
+Use the versioned release asset below. The repository's automatically generated Source code ZIP and a git clone contain the download instructions. Retrieve the release asset to get the runnable sample.
+
+For a human first-attempt test, open START-HERE.html and start its timer before asking the agent to execute the sample commands.
+
+The following commands create a fresh temporary directory, download the public ZIP, verify its SHA-256, and extract the package. They work with a POSIX shell, curl, mktemp and Python 3.
+
+```sh
+set -eu
+test_dir=$(mktemp -d "${TMPDIR:-/tmp}/five-things-preview.XXXXXX")
+curl -q --fail --location --show-error --silent \
+  --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 120 --retry 2 \
+  'https://github.com/PhilipGuan/five-things-test-downloads/releases/download/v0.1.0a2-phase-11/Five-Things-0.1.0a2-First-Read.zip' \
+  --output "$test_dir/test.zip"
+
+python3 - "$test_dir" <<'PY'
+import hashlib
+from pathlib import Path
+import sys
+from zipfile import ZipFile
+
+folder = Path(sys.argv[1]).resolve()
+archive = folder / "test.zip"
+expected = "d76f7cc059f0acf29c817d195ff3d7eb3284d6d5229d91661b30523011cedbe1"
+if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
+    raise SystemExit("Checksum mismatch. Stop and report the download.")
+with ZipFile(archive) as package:
+    package.extractall(folder)
+print("Verified package", folder / "Five Things First Read")
+PY
+```
+
+If the user requested the sample test, read the extracted SKILL.md, then run the following in the same shell. To measure a human first attempt, wait for the tester to start the timer.
+
+```sh
+mkdir "$test_dir/reader-workspace"
+cd "$test_dir/reader-workspace"
+python3 -I -B "$test_dir/Five Things First Read/five-things/scripts/demo.py" doctor
+python3 -I -B "$test_dir/Five Things First Read/five-things/scripts/demo.py" demo
+```
+
+Return the two resulting HTML paths. Report download and checksum success separately from execution and the tester's reading result.
+
+For tools that read raw text or JSON, use [the raw README](https://raw.githubusercontent.com/PhilipGuan/five-things-test-downloads/main/README.md) or [download.json](https://raw.githubusercontent.com/PhilipGuan/five-things-test-downloads/main/download.json). The manifest records the exact download URL, byte size, checksum and entry paths.
+
 Follow these steps when the tester asks to run Phase 11. If you only have the GitHub link, retrieve and unpack the named release asset. The runnable project is the `five-things` folder inside that ZIP.
 
 1. Read `five-things/SKILL.md` and `five-things/README.md`. Keep the run in a fresh, writable local work folder. Run these two commands from that working folder, substituting the absolute path to the extracted script.
